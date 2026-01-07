@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Absensi Pelajar SMK Xaverius Palembang</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #ffcc00 url('YOUR_BACKGROUND_IMAGE.jpg') no-repeat center/cover;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      width: 400px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.8);
+      color: #fff;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .header {
+      background: #000;
+      padding: 15px;
+      font-family: 'Anton', sans-serif;
+      font-size: 22px;
+      letter-spacing: 1px;
+    }
+
+    .subheader {
+      background: #ffcc00;
+      color: #000;
+      font-weight: 700;
+      padding: 10px 0;
+      font-size: 16px;
+    }
+
+    .content {
+      padding: 20px;
+    }
+
+    .content input {
+      width: 80%;
+      margin: 8px 0;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    button {
+      background: #ffcc00;
+      color: #000;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 20px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #e6b800;
+    }
+
+    canvas {
+      margin-top: 15px;
+    }
+
+    .footer {
+      background: #fff;
+      color: #000;
+      padding: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .barcode {
+      width: 80px;
+      height: 15px;
+      background: repeating-linear-gradient(
+        90deg,
+        #000,
+        #000 2px,
+        #fff 2px,
+        #fff 4px
+      );
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="header">SMK XAVERIUS PALEMBANG</div>
+    <div class="subheader">ABSENSI PELAJAR</div>
+
+    <div class="content">
+      <form onsubmit="generateQR(); return false;">
+        <input id="kelas" placeholder="Kelas (mis: XI TJKT)" required><br>
+        <input id="nama" placeholder="Nama (mis: CALVIN ONG)" required><br>
+        <input id="status" placeholder="Status (H/S/I/A)" required><br>
+        <button type="submit">Generate QR</button>
+      </form>
+
+      <canvas id="qr"></canvas>
+      <p id="encryptedText" style="font-size:12px; word-wrap:break-word;"></p>
+    </div>
+
+    <div class="footer">
+      <span>YOUR PROFILE ID</span>
+      <div class="barcode"></div>
+    </div>
+  </div>
+
+  <script>
+    const secretKey = "S3kolahKu1234567";
+
+    function generateQR() {
+      let kelas = document.getElementById("kelas").value;
+      let nama = document.getElementById("nama").value;
+      let status = document.getElementById("status").value;
+
+      let plainData = `${kelas}|${nama}|${status}`;
+      let ciphertext = CryptoJS.AES.encrypt(plainData, secretKey).toString();
+
+      document.getElementById("encryptedText").innerText = ciphertext;
+
+      new QRious({
+        element: document.getElementById("qr"),
+        value: ciphertext,
+        size: 180,
+        background: 'white',
+        foreground: 'black'
+      });
+    }
+  </script>
+
+</body>
+</html>
